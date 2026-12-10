@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "supply-chain-risk"
+version = "0.1.0"
+description = "Multi-tier supply chain disruption Monte Carlo, mitigation strategy comparison and a GNN criticality surrogate."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy==2.5.5",
+    "scipy==1.18.1",
+    "networkx==3.7",
+    "torch==2.15.0",
+    "torch_geometric==2.8.1",
+    "matplotlib==3.11.2",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+filterwarnings = ["ignore::FutureWarning", "ignore::DeprecationWarning"]
